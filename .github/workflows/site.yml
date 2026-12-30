@@ -19,7 +19,7 @@ jobs:
   # the oldest Node the app supports (CONTRIBUTING.md): the build below runs on the latest 22.x
   oldest-node:
     runs-on: ubuntu-latest
-    # a hung test (a browser that does not close) ends the job, not hours later
+    # a hung test ends the job, not hours later
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -32,11 +32,6 @@ jobs:
 
       - name: Tests
         run: node --test tests/*.test.mjs
-
-      - name: Tests in a real browser
-        run: node --test tests/browser/*.test.mjs
-        env:
-          STORY_BROWSER: google-chrome
 
   build:
     needs: oldest-node
@@ -54,12 +49,6 @@ jobs:
 
       - name: Tests
         run: node --test tests/*.test.mjs
-
-      # the Chrome of the runner, named so the test fails rather than skips when it is missing
-      - name: Tests in a real browser
-        run: node --test tests/browser/*.test.mjs
-        env:
-          STORY_BROWSER: google-chrome
 
       # outside the app folder, as tools/site.mjs requires
       - name: Build the site

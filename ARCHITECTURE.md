@@ -73,7 +73,7 @@ How each file works is said at its top.
 
 | File | What it is |
 |---|---|
-| `tests/` | the tests (`*.test.mjs`, see [`CONTRIBUTING.md`](CONTRIBUTING.md); `browser/`: the page in a real browser); `helpers.mjs`, `schema-check.mjs`, `zip-fixture.mjs`, `dom.mjs` (a page in memory), `fake-page.mjs` (index.html on it, with time moved by hand, for the player) and `page-game.mjs` (a small game opened on it) are shared by them |
+| `tests/` | the tests (`*.test.mjs`, see [`CONTRIBUTING.md`](CONTRIBUTING.md)); `helpers.mjs`, `schema-check.mjs`, `zip-fixture.mjs`, `dom.mjs` (a page in memory), `fake-page.mjs` (index.html on it, with time moved by hand, for the player) and `page-game.mjs` (a small game opened on it) are shared by them |
 | `schemas/`, `.vscode/settings.json` | editor schemas for module files, generated (`node tools/schemas.mjs`), for development only: not part of the site or of a module |
 | `CLAUDE.md` | for work with Claude Code: where the rules of the project are written |
 | `.claude/launch.json` | the two servers (the app, the built site) for the preview pane of Claude Code |

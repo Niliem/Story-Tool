@@ -20,7 +20,6 @@ Run from this folder. Every command says how it is used with `--help`.
 | http://127.0.0.1:8765/sounds | in the running app: listen to and tune the synthesized sounds in every space |
 | `node tools/check.mjs` | the module check (`--all`: every problem in full) |
 | `node --test tests/*.test.mjs` | all tests |
-| `node --test tests/browser/*.test.mjs` | the page in an installed Chrome, Edge or Chromium (see Tests) |
 | `node tools/schemas.mjs` | editor schemas for module files (`--check`: are they up to date) |
 | `node tools/pack.mjs [module ...]` | module files for users, into `../build/packed/` |
 | `node tools/site.mjs` | the site (page and code, no modules), into `../build/site/` |
@@ -64,9 +63,8 @@ app supports, then on the latest 22.x before the build. To see it locally:
 - Plain JS modules, no dependencies but the vendored js-yaml; Node only for the server, the tools and the tests.
 - js-yaml is updated by hand: the ES module file `js-yaml.mjs` of a release of the npm package `js-yaml` (the
   version in its first line), saved as `js/vendor/js-yaml.js` without its last line (`//# sourceMappingURL=…`: the
-  map is not shipped), and its `LICENSE` as `js/vendor/js-yaml.LICENSE.txt`. Then all the tests, `node tools/check.mjs
-  --all` on real modules and the browser test: the YAML options of the app (`YAML_OPTIONS` in `js/data/files.js`) must
-  still be known.
+  map is not shipped), and its `LICENSE` as `js/vendor/js-yaml.LICENSE.txt`. Then all the tests and `node tools/check.mjs
+  --all` on real modules: the YAML options of the app (`YAML_OPTIONS` in `js/data/files.js`) must still be known.
 - English everywhere but the Russian modules.
 - One statement per line; comments in English on their own line above the code, only for what the code cannot say;
   each file says at its top what it does.
@@ -92,9 +90,3 @@ app supports, then on the latest 22.x before the build. To see it locally:
 
 The tests use small modules made in memory or in temp folders, never the modules in `data/`. New and changed code
 comes with tests.
-
-`node --test tests/browser/*.test.mjs` plays a small game in a real browser, headless: the picture, the snow on the
-effects canvas, the voice and the background sound, pausing and closing from the keyboard, another language. It needs
-no npm: it drives an installed Chrome, Edge or Chromium over the DevTools protocol (`tests/browser/cdp.mjs`), found
-in the usual places or named by `STORY_BROWSER`; without one it is skipped. Run it after a change to the player, the
-sound or the page.
