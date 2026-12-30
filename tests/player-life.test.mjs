@@ -213,8 +213,8 @@ test('a scene that cannot even be shown: the player closes with the reason, and 
 });
 
 test('a scene that cannot be set up after the fonts: the player closes with the reason instead of hanging on "Preparing"', async t => {
-  const errors = hush(t, 'error');
   t.mock.timers.enable({ apis: ['setTimeout'] });
+  const errors = hush(t, 'error');
   const notices = $('#notices').children.length;
   // no lines: the first frame finds no line to draw
   const odd = { ...scene('B2'), bgs: [], lines: [] };
@@ -222,7 +222,8 @@ test('a scene that cannot be set up after the fonts: the player closes with the 
   assert.equal(isOpen('player'), true);
   await flush();
   closedForGood();
-  assert.equal(errors.length, 1);
+  // Node 22.2 prints an ExperimentalWarning for mock timers once, through console.error
+  assert.equal(errors.filter(line => !line.startsWith('(node:')).length, 1);
   assert.equal($('#notices').children.length, notices + 1);
   Player.close();
   closedForGood();

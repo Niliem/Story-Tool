@@ -98,7 +98,7 @@ test('the packer leaves out a module with a wrong id or a broken file', async t 
   assert.deepEqual(await pack(['good_en', 'other_en', 'broken_en', 'badui_ru', '_odd'], out, root), ['other_en', 'broken_en', 'badui_ru', '_odd']);
   assert.equal(said.filter(x => x.startsWith('not packed: ')).length, 4, said.join('\n'));
   assert.deepEqual(fs.readdirSync(out), ['good_en.storymod']);
-  const a = await openArchive(await fs.openAsBlob(path.join(out, 'good_en.storymod')));
+  const a = await openArchive(new Blob([fs.readFileSync(path.join(out, 'good_en.storymod'))]));
   assert.deepEqual((await a.store.list()).map(f => f.path).sort(), ['good_en/images/brand/logo.svg', 'good_en/module.yaml', 'good_en/notes.md']);
   assert.equal(new TextDecoder().decode(await a.store.read('good_en/notes.md')), 'for the author');
   a.close();
