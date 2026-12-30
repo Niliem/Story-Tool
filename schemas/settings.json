@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "heroes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "heroes"
+        },
+        "companions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "companions"
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "heroes in the party by the rules"
+        }
+      },
+      "description": "who can be in the party"
+    },
+    "hidden_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "characters whose names are hidden until a line says them (cast.yaml alias), in order"
+    },
+    "fates": {
+      "type": "array",
+      "description": "fate tokens",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "the group ID: purple in conditions.yaml purple-A"
+          },
+          "letters": {
+            "type": "string",
+            "description": "the letters"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+            "description": "the letter color (#rrggbb or rgb(…))"
+          },
+          "fill": {
+            "type": "string",
+            "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+            "description": "the marked token color (#rrggbb or rgb(…))"
+          }
+        },
+        "description": "a token group"
+      }
+    }
+  },
+  "description": "settings.yaml of the game",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: settings"
+}

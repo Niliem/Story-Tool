@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "the module ID, the same as its folder"
+    },
+    "kind": {
+      "enum": [
+        "core",
+        "ui",
+        "game",
+        "lang",
+        "voices"
+      ],
+      "description": "what the module is"
+    },
+    "universe": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "the universe a core module is, or a game module belongs to"
+    },
+    "title": {
+      "type": "string",
+      "description": "the name of the universe in the game list (a core module)"
+    },
+    "game": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "the game a game, language or voices module belongs to"
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[a-z0-9]+)*$",
+      "description": "the language code of a language, interface or voices module"
+    },
+    "original": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[a-z0-9]+)*$",
+      "description": "the language the game is written in: the language code of its original texts"
+    },
+    "requires": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        }
+      ],
+      "description": "modules this one needs"
+    },
+    "about": {
+      "type": "string",
+      "description": "what the module holds, for the module manager"
+    }
+  },
+  "description": "module.yaml",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: module"
+}

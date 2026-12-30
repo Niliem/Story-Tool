@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "the game title"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "under the title"
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "description": "the name on the scene card"
+      },
+      "description": "the names of the scene tags"
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "the part name"
+          },
+          "group": {
+            "type": "string",
+            "description": "the group heading"
+          },
+          "chapter": {
+            "type": "string",
+            "description": "how the part names its chapters outside itself, {title} — the title of the chapter: \"Act I — {title}\""
+          }
+        },
+        "description": "a part in the language"
+      },
+      "description": "part ID → its name"
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "description": "the name of the branch"
+      },
+      "description": "branch → its name"
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "when to play it"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "the title of a scene of this kind"
+              },
+              "when": {
+                "type": "string",
+                "description": "when to play it"
+              }
+            },
+            "description": "title and when to play"
+          }
+        ]
+      },
+      "description": "scene kind (the ending of the code) → its title and when to play; {n} — the number"
+    },
+    "quests": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "when to play it"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "the title of the quest: the chapter of its scenes"
+              },
+              "when": {
+                "type": "string",
+                "description": "when to play it"
+              }
+            },
+            "description": "title and when to play"
+          }
+        ]
+      },
+      "description": "quest → its title and when to play"
+    }
+  },
+  "description": "campaign.yaml of a language",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: lang-campaign"
+}

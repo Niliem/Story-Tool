@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "routes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "the heading"
+        },
+        "hint": {
+          "type": "string",
+          "description": "the hint"
+        },
+        "none": {
+          "type": "string",
+          "description": "no branch yet"
+        }
+      },
+      "description": "the texts of the branch choice"
+    },
+    "fates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "names": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "group ID → the name of the group"
+        },
+        "token": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "group ID → the name of one token of it"
+        }
+      },
+      "description": "the names of the fate tokens"
+    }
+  },
+  "description": "settings.yaml of a language",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: lang-settings"
+}

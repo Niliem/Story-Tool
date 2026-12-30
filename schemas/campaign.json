@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "the game name in a language whose module has no title of its own"
+    },
+    "mission_code": {
+      "type": "string",
+      "description": "a pattern: the mission from a scene code"
+    },
+    "quest_code": {
+      "type": "string",
+      "description": "a pattern: the quest from a scene code"
+    },
+    "start_mission": {
+      "type": "string",
+      "description": "the mission a new party starts at, when not the first one (a prologue comes before it)"
+    },
+    "scene_tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": "the scene tag by the ending of its code"
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "scene tag → its color on the card: #rrggbb or a theme color (colors in style.yaml)"
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "prefix": {
+                "type": "string",
+                "description": "scenes whose code starts with it belong to the part"
+              },
+              "route": {
+                "type": "string",
+                "description": "the branch the part belongs to"
+              },
+              "flat": {
+                "type": "boolean",
+                "description": "not split into chapters; its scenes belong to no mission"
+              },
+              "extra": {
+                "type": "boolean",
+                "description": "triggered by events; its scenes belong to no mission"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+                "description": "the part color (#rrggbb or rgb(…))"
+              },
+              "tag": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+$",
+                "description": "the scene tag of scenes whose code has no ending of scene_tags"
+              },
+              "card": {
+                "enum": [
+                  "figure"
+                ],
+                "description": "the scene card shows a figure from its lines"
+              }
+            },
+            "description": "a part of the campaign"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "the parts in order: part ID → its keys; scenes/<part ID>.yaml holds its scenes, and those whose code starts with its prefix"
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "quests of the branch"
+      },
+      "description": "the branches the party picks from, in this order: branch → its quests"
+    },
+    "line_id": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "{scene} — the scene code in lowercase, {who} — the character, {nn} — the number"
+        },
+        "narrator": {
+          "type": "string",
+          "description": "how the narrator is named in IDs"
+        }
+      },
+      "description": "the scheme of line IDs"
+    }
+  },
+  "description": "campaign.yaml of the game",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: campaign"
+}

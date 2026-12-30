@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page runs only its own code; pictures and sound come from the page or from module files (blob:) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- the icon: the app's own (i18n.js APP_ICON), that of the open game's universe once one is open (main.js setIcon);
+     none until the code runs, and no request for favicon.ico -->
+<link rel="icon" id="appIcon" href="data:,">
+<title>Story Tool</title>
+<!-- inline, so it holds before the styles load: only the background until main.js has built the game, and the bare
+     layout never flashes -->
+<style>body.booting>*{visibility:hidden}body.booting{background:#0a0e17}</style>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="booting">
+<div class="shell">
+
+  <nav class="rail" aria-label="Campaign parts" data-i18n-attr="aria-label:nav.parts">
+    <div class="brand">
+      <div><div class="brand-app"></div><b>Story Tool</b></div>
+    </div>
+    <div class="rail-list" id="rail"></div>
+    <div class="rail-foot" id="railFoot"></div>
+  </nav>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="openRail" aria-label="Campaign parts" aria-expanded="false" title="Campaign parts" data-i18n-attr="aria-label:nav.parts;title:nav.parts">☰</button>
+      <label class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="q" type="search" placeholder="Find a scene: code, title, a word from a line" aria-label="Find a scene: code, title, a word from a line" autocomplete="off" data-i18n-attr="placeholder:search.ph;aria-label:search.ph">
+      </label>
+      <div class="pickers">
+        <div class="picker" id="gamePick">
+          <!-- the label is set with the game: it names the open game (gallery.js renderPickers) -->
+          <button type="button" class="gp-btn" id="gameBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Game"></button>
+          <ul class="gp-list" id="gameList" role="listbox" aria-label="Game" data-i18n-attr="aria-label:games.label" hidden></ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- now at the table: the scenes of the mission the party is at -->
+    <section class="now" id="now" aria-label="Now at the table" data-i18n-attr="aria-label:now.label"></section>
+
+    <div id="gallery"></div>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <button class="settings-tab" id="openSettings" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h9M16 5h1M3 10h3M10 10h7M3 15h9M16 15h1"/><circle cx="14" cy="5" r="2"/><circle cx="8" cy="10" r="2"/><circle cx="14" cy="15" r="2"/></svg>
+    <span data-i18n="settings">Settings</span>
+  </button>
+</div>
+
+<!-- the first screen while no game can be opened (main.js showStart); the page above is hidden meanwhile -->
+<main class="start" id="start" hidden></main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Settings" inert data-i18n-attr="aria-label:settings">
+  <header class="drawer-head">
+    <div><b data-i18n="settings">Settings</b><span data-i18n="settings.sub">campaign progress and app</span></div>
+    <button class="icon-btn" id="closeSettings" aria-label="Close settings" data-i18n-attr="aria-label:settings.close">✕</button>
+  </header>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- scene playback: a modal dialog named by the scene title -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <!-- what screen readers are told while the player is open: a modal dialog hides #announce from them -->
+  <div class="sr-only" id="pAnnounce" role="status"></div>
+  <div class="player-top">
+    <div class="player-title"><code id="pCode"></code><b id="pTitle"></b></div>
+    <div class="player-flags" id="pFlags"></div>
+    <button class="icon-btn" id="pFull" aria-label="Full screen" title="Full screen (F)" data-i18n-attr="aria-label:p.full;title:p.full.title">⛶</button>
+    <button class="icon-btn" id="pClose" aria-label="Close scene" title="Close (Esc)" data-i18n-attr="aria-label:p.close;title:p.close.title">✕</button>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="stage-bg" id="sBgA"></div>
+      <div class="stage-bg" id="sBgB"></div>
+      <!-- backdrop effects behind the characters (layer over_background), filled by player/fx.js -->
+      <div class="fx-layer back" aria-hidden="true"></div>
+      <canvas class="fx-canvas back" id="sFxBack" aria-hidden="true"></canvas>
+      <div class="stage-fig" id="sFigA"></div>
+      <div class="stage-fig" id="sFigB"></div>
+      <div class="stage-sprites" id="sSprites"></div>
+      <!-- effects in front of the characters (layer over_characters) -->
+      <div class="fx-layer front" aria-hidden="true"></div>
+      <canvas class="fx-canvas front" id="sFx" aria-hidden="true"></canvas>
+      <div class="textbox" id="sBox">
+        <div class="plate" id="sPlate"></div>
+        <p class="tb-text" id="sText"></p>
+        <span class="tb-pager" id="sPager"></span>
+        <span class="tb-next" aria-hidden="true">▾</span>
+      </div>
+      <div class="note-sheet"><p class="note-text" id="sNoteText"></p><div class="note-foot"><span id="sNoteSign"></span><span id="sNotePager"></span></div></div>
+      <p class="subs" id="sSub"></p>
+      <div class="flash" id="sFlash"></div>
+      <div class="veil" id="sVeil"></div>
+      <div class="loading-note" data-i18n="p.loading">Preparing the scene…</div>
+      <div class="end-card" id="sEnd" role="group" aria-labelledby="sEndTitle" hidden>
+        <b id="sEndTitle" data-i18n="p.ended">Scene over</b>
+        <div><button class="ghost" id="eAgain" data-i18n="p.again">Play again</button><button class="ghost primary" id="eBack" data-i18n="p.back">Back to scenes</button></div>
+      </div>
+    </div>
+  </div>
+  <!-- a phone held upright shows the scene small: how to see it large (app.css shows it only there) -->
+  <p class="turn-hint" data-i18n="p.turn">Turn the phone and tap ⛶ to watch the scene in full screen.</p>
+  <div class="player-bar">
+    <button class="pbtn" id="pPrev" title="Previous line (←)" aria-label="Previous line (←)" data-i18n-attr="title:p.prev;aria-label:p.prev">‹</button>
+    <!-- the label says what a press does now: pause while playing, resume while paused, play again after the end
+         (player/index.js syncBtn) -->
+    <button class="pbtn primary" id="pPlay" title="Pause / resume (space)" aria-label="Pause (space)" data-i18n-attr="title:p.play;aria-label:p.pause">❚❚</button>
+    <button class="pbtn" id="pNext" title="Next line (→)" aria-label="Next line (→)" data-i18n-attr="title:p.next;aria-label:p.next">›</button>
+    <!-- a slider for the keyboard too: ← and → (↑ and ↓) move by a line, Page Up and Page Down by five, Home and End
+         go to the first and the last line -->
+    <div class="pline" id="pLine" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" title="Go to this place" aria-label="Go to this place" data-i18n-attr="title:p.seek;aria-label:p.seek"><div class="pline-fill" id="pFill"></div></div>
+    <span class="pcount" id="pCount"></span>
+  </div>
+</div>
+
+<!-- messages and what screen readers are told (js/notice.js): on the page from the start, so the first one is read -->
+<div class="notices" id="notices" aria-live="assertive"></div>
+<div class="sr-only" id="announce" role="status"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

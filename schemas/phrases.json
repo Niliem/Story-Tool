@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+      "type": "string",
+      "description": "the line text, in quotes; {whispers}: a voice tag, never shown"
+    },
+    "description": "line ID → text"
+  },
+  "description": "character → its lines",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: phrases"
+}

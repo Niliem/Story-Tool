@@ -1,0 +1,11 @@
+# Modules are not part of the repository: players add them as module files (.storymod); see data/README.md.
+/data/*
+!/data/README.md
+
+# operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Claude Code settings of one computer
+/.claude/settings.local.json

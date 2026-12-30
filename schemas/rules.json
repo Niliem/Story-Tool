@@ -1,0 +1,1894 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "safe_margin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "default": 64,
+          "description": "dialog box margin from the frame edges"
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scale_from": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3,
+              "default": 1
+            },
+            "scale_to": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3,
+              "default": 1.04
+            },
+            "sec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 600,
+              "default": 45
+            }
+          },
+          "description": "slow push-in on the background; lore scenes use lore_scenes.camera"
+        }
+      },
+      "description": "the frame; sizes everywhere are px of the 1920×1080 frame, scaled to the screen"
+    },
+    "textbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 1000,
+          "default": 240
+        },
+        "width": {
+          "type": "number",
+          "minimum": 200,
+          "maximum": 1920,
+          "default": 1680
+        },
+        "padding": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 300,
+              "default": 44
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 300,
+              "default": 48
+            }
+          ],
+          "description": "top-bottom, left-right, px"
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+              "description": "textbox.background.color (#rrggbb or rgb(…))",
+              "default": "#0b1220"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.8
+            },
+            "corner_radius": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "top": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200,
+                      "default": 0
+                    },
+                    "bottom": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200,
+                      "default": 18
+                    }
+                  }
+                }
+              ]
+            },
+            "border": {
+              "type": "string",
+              "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+              "description": "textbox.background.border (#rrggbb or rgb(…))",
+              "default": "#5b6b86"
+            },
+            "border_width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 40,
+              "default": 2
+            }
+          }
+        },
+        "backdrop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 5,
+              "description": "blur radius, px"
+            },
+            "contrast": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 0.6,
+              "description": "1: unchanged"
+            }
+          },
+          "description": "the image under the box"
+        },
+        "speaker_edge": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 7
+            }
+          },
+          "description": "a strip in the speaker's color along the top; none for the narrator"
+        },
+        "font": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9 _-]{1,60}$",
+              "description": "a font name: letters, digits, spaces, hyphens",
+              "default": "PT Serif"
+            },
+            "size": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 160,
+              "default": 40
+            },
+            "line_height": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 3,
+              "default": 1.35
+            }
+          }
+        },
+        "narrator_text_color": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "textbox.narrator_text_color (#rrggbb or rgb(…))",
+          "default": "#f2f0ea"
+        },
+        "text_outline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+              "description": "textbox.text_outline.color (#rrggbb or rgb(…))",
+              "default": "#05080f"
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 2
+            }
+          }
+        },
+        "max_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 3
+        },
+        "long_sentence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 4
+            }
+          },
+          "description": "a sentence longer than max_lines gets its own taller page"
+        },
+        "pager": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reserve_right": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 600,
+              "default": 140,
+              "description": "room on the last line for the next-page marker and the page counter"
+            },
+            "counter": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+                  "description": "textbox.pager.counter.color (#rrggbb or rgb(…))",
+                  "default": "#9aa6bd"
+                },
+                "font_size": {
+                  "type": "number",
+                  "minimum": 6,
+                  "maximum": 120,
+                  "default": 24
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "the dialog box; text in the speaker's color, the narrator's in narrator_text_color; a page holds whole sentences only"
+    },
+    "nameplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset_from_edge": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 36
+        },
+        "overlap_textbox": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 34,
+          "description": "half the plate height + half the strip: the side corners sit on the strip"
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 300,
+              "default": 60
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 200,
+              "default": 22
+            },
+            "padding_x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 300,
+              "default": 48
+            }
+          }
+        },
+        "ornaments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 8
+            }
+          }
+        },
+        "font": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9 _-]{1,60}$",
+              "description": "a font name: letters, digits, spaces, hyphens",
+              "default": "PT Serif"
+            },
+            "size": {
+              "type": "number",
+              "minimum": 6,
+              "maximum": 160,
+              "default": 38
+            },
+            "weight": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 900
+                },
+                {
+                  "enum": [
+                    "bold",
+                    "normal"
+                  ]
+                }
+              ],
+              "default": 700
+            }
+          }
+        },
+        "text_color": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "nameplate.text_color (#rrggbb or rgb(…))",
+          "default": "#f2f0ea"
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+              "description": "nameplate.background.color (#rrggbb or rgb(…))",
+              "default": "#101a2e"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.97
+            },
+            "border_width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 40,
+              "default": 2
+            }
+          }
+        }
+      },
+      "description": "the speaker's name above the dialog box; the narrator has none"
+    },
+    "text_reveal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "soft_edge_chars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "default": 6,
+          "description": "the last N typed characters fade in (0: hard typing)"
+        },
+        "rise_px": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 5
+        },
+        "lead_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 15,
+          "description": "typing ends N% before the recording (or the page) ends"
+        },
+        "fallback_chars_per_sec": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "narrator": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000,
+              "default": 12.2
+            },
+            "character": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000,
+              "default": 13.5
+            }
+          },
+          "description": "typing speed without a recording"
+        },
+        "hold_after_line": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60,
+          "default": 0.7,
+          "description": "seconds the finished line stays before the next one"
+        }
+      },
+      "description": "typing; it follows the length of the line's recording, split between its pages by character count"
+    },
+    "narrator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action_line_max_chars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 90,
+          "description": "a narrator line dims everyone on screen; one longer than this also clears the sprites"
+        }
+      }
+    },
+    "sprites": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1,
+          "default": 0.735,
+          "description": "of the frame height, one or two on screen"
+        },
+        "height_ratio_crowded": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1,
+          "default": 0.65,
+          "description": "of the frame height, three or four on screen"
+        },
+        "bottom_sink_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.2,
+          "description": "how far the figure sinks below the top of the dialog box"
+        },
+        "enter": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 0.35
+            }
+          }
+        },
+        "exit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 0.25
+            }
+          }
+        },
+        "focus_change": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 0.2
+            }
+          }
+        },
+        "speaking": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scale": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3,
+              "default": 1
+            },
+            "brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 1
+            },
+            "outline_glow": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "default": 6
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200,
+                  "default": 18
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.9
+                }
+              }
+            }
+          },
+          "description": "the character whose line it is"
+        },
+        "listening": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scale": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3,
+              "default": 0.8
+            },
+            "brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 0.43
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 0.55
+            }
+          },
+          "description": "everyone else on screen"
+        }
+      },
+      "description": "sizes measured from the opaque pixels of the art, not its canvas; all art faces right, sprites on the right are mirrored"
+    },
+    "staging": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slot_x": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "left_outer": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 190
+            },
+            "left_inner": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 560
+            },
+            "right_inner": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 1360
+            },
+            "right_outer": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 1730
+            },
+            "left": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 400
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920,
+              "default": 1520
+            }
+          },
+          "description": "x of each place; left and right: a side with one figure"
+        }
+      },
+      "description": "heroes talking among themselves stand by their side in cast.yaml; with others, heroes are on the left; a side holds for the whole scene"
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1800,
+              "default": 1100
+            },
+            "max_height": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1040,
+              "default": 860,
+              "description": "taller text is split into sheets by sentence"
+            },
+            "font_size": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 120,
+              "default": 38
+            },
+            "padding": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 300,
+              "default": 80
+            }
+          }
+        },
+        "backdrop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2,
+              "default": 0.5
+            },
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 6
+            }
+          }
+        }
+      },
+      "description": "a note (note: true): a parchment sheet over the line's background, without the dialog box or a sprite"
+    },
+    "lore_scenes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "figure_layer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height_percent": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 92
+            },
+            "x_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 96,
+              "description": "0: left edge, 100: right edge"
+            },
+            "delay_sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 1
+            },
+            "fade_sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 1
+            },
+            "shadow": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scale_from": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3,
+              "default": 1
+            },
+            "scale_to": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3,
+              "default": 1.08
+            },
+            "sec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 600,
+              "default": 30
+            }
+          }
+        },
+        "transition_between_pictures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 1.5
+            }
+          }
+        },
+        "subtitles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "font_size": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 160,
+              "default": 34
+            },
+            "max_lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "default": 2
+            },
+            "width": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 1920,
+              "default": 1500
+            }
+          }
+        }
+      },
+      "description": "scenes of kind lore: pictures with voice-over and subtitles, no dialog box, no sprites"
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_sec": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120,
+          "default": 4
+        }
+      }
+    },
+    "transitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scene_start": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 2
+            }
+          }
+        },
+        "scene_end": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 2
+            }
+          }
+        },
+        "same_place": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 0.8
+            },
+            "words": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 2
+            }
+          }
+        },
+        "new_place": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 1
+            }
+          }
+        },
+        "own": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "in": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "crossfade",
+                      "dip_to_black",
+                      "none"
+                    ]
+                  },
+                  "sec": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 30
+                  },
+                  "sound": {
+                    "type": "string",
+                    "enum": [
+                      "battle-cries",
+                      "bell-toll",
+                      "bg-change",
+                      "body-fall",
+                      "chains",
+                      "chant",
+                      "chimes",
+                      "collapse",
+                      "crowd-laugh",
+                      "crunch",
+                      "door",
+                      "door-slam",
+                      "evil-laugh",
+                      "explosion",
+                      "fire-ignite",
+                      "footsteps",
+                      "gate",
+                      "ghost-wail",
+                      "goblin-giggle",
+                      "ground-shake",
+                      "gust",
+                      "hawk-cry",
+                      "heavy-steps",
+                      "horn",
+                      "impact",
+                      "insert",
+                      "location-change",
+                      "magic-flare",
+                      "monster-roar",
+                      "note-open",
+                      "page-turn",
+                      "scene-start",
+                      "shout",
+                      "shriek",
+                      "sprite-enter",
+                      "steel",
+                      "whisper",
+                      "wood-crack",
+                      "wood-creak"
+                    ],
+                    "description": "a sound that plays once (effects.ui or effects.story)"
+                  }
+                }
+              },
+              "out": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "crossfade",
+                      "dip_to_black",
+                      "none"
+                    ]
+                  },
+                  "sec": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 30
+                  },
+                  "sound": {
+                    "type": "string",
+                    "enum": [
+                      "battle-cries",
+                      "bell-toll",
+                      "bg-change",
+                      "body-fall",
+                      "chains",
+                      "chant",
+                      "chimes",
+                      "collapse",
+                      "crowd-laugh",
+                      "crunch",
+                      "door",
+                      "door-slam",
+                      "evil-laugh",
+                      "explosion",
+                      "fire-ignite",
+                      "footsteps",
+                      "gate",
+                      "ghost-wail",
+                      "goblin-giggle",
+                      "ground-shake",
+                      "gust",
+                      "hawk-cry",
+                      "heavy-steps",
+                      "horn",
+                      "impact",
+                      "insert",
+                      "location-change",
+                      "magic-flare",
+                      "monster-roar",
+                      "note-open",
+                      "page-turn",
+                      "scene-start",
+                      "shout",
+                      "shriek",
+                      "sprite-enter",
+                      "steel",
+                      "whisper",
+                      "wood-crack",
+                      "wood-creak"
+                    ],
+                    "description": "a sound that plays once (effects.ui or effects.story)"
+                  }
+                }
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audio_fade": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lead_sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 3
+            },
+            "tail_sec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 3
+            },
+            "layers": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gain_per_extra_layer_db": {
+                  "type": "number",
+                  "minimum": -60,
+                  "maximum": 0,
+                  "default": -2
+                }
+              }
+            }
+          }
+        },
+        "visual": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "layer": {
+                "enum": [
+                  "over_characters",
+                  "over_background"
+                ],
+                "description": "in front of the characters (the scene's air) or behind them"
+              },
+              "overlay": {
+                "enum": [
+                  "fog",
+                  "smoke",
+                  "haze",
+                  "toxic",
+                  "rift",
+                  "glow",
+                  "water"
+                ],
+                "description": "a look the app draws"
+              },
+              "particles": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000
+                  },
+                  "fall": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "speed down, px of the 1920×1080 frame per second [from, to]; below zero rises"
+                  },
+                  "drift": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "speed sideways [from, to]"
+                  },
+                  "size": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "description": "diameter, px [from, to]"
+                  },
+                  "opacity": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "description": "0 to 1 [from, to]"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "#rrggbb"
+                  },
+                  "streak": {
+                    "type": "boolean",
+                    "description": "stretched along the motion"
+                  },
+                  "glow": {
+                    "type": "boolean",
+                    "description": "glowing and flickering"
+                  },
+                  "veil": {
+                    "type": "string",
+                    "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+                    "description": "a color over the whole frame (#rrggbb or rgb(…))"
+                  }
+                },
+                "description": "particles"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "ambient": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "synth": {
+                "enum": [
+                  "wind",
+                  "drone",
+                  "rumble",
+                  "fire",
+                  "water",
+                  "room"
+                ],
+                "description": "the player makes this sound itself instead of playing files; wind: a body that opens with the gusts, a howl, blown snow, cloth flaps; drone: a noise bed under slowly beating tones, through a slow pulse, with sparks; rumble: a swelling low roll over a sub-bass, with falling stones; fire: a fluttering roar, a breathing hiss, crackles and pops; water: a babbling flow under slow waves, a hiss, drops and bubbles; the echo is the place's; room: the quiet of a room breathing, creaks of wood"
+              },
+              "level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "wind: how loud it is; drone: how loud it is; rumble: how loud it is; fire: how loud it is; water: how loud it is; room: how loud it is"
+              },
+              "tone": {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 2000,
+                "description": "wind: the cutoff of its body, Hz (low: a dull hum, high: a bright rush); drone: the cutoff of the noise bed, Hz; rumble: the cutoff of the roll, Hz; room: the cutoff of the room's own quiet noise, Hz"
+              },
+              "tone_range": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "wind: how far the tone moves with the gusts"
+              },
+              "gust": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "wind: how deep the gusts are (0: an even flow)"
+              },
+              "gust_sec": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 6,
+                "description": "wind: a gust about every so many seconds"
+              },
+              "howl": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "wind: how loud the whistling is"
+              },
+              "howl_sharp": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 40,
+                "description": "wind: how narrow the whistling is, and so how ghostly"
+              },
+              "howl_pitch": {
+                "type": "number",
+                "minimum": 200,
+                "maximum": 1600,
+                "description": "wind: the pitch of the whistling, Hz"
+              },
+              "howl_range": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "wind: how far that pitch drifts"
+              },
+              "hiss": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.6,
+                "description": "wind: blown snow, a high hiss; fire: a high hiss; water: a high hiss"
+              },
+              "flap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6,
+                "description": "wind: cloth flapping, snaps a second"
+              },
+              "flap_tone": {
+                "type": "number",
+                "minimum": 80,
+                "maximum": 2000,
+                "description": "wind: how dull a snap is, Hz"
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 400,
+                "description": "drone: its lowest tone, Hz"
+              },
+              "color": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "drone: 0: the tones are in tune, 1: they clash"
+              },
+              "tones": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "drone: how loud the tones are"
+              },
+              "noise": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "drone: how loud the bed of noise is"
+              },
+              "wobble": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "drone: how far the tones drift"
+              },
+              "pulse": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "drone: how deep the whole sound swells"
+              },
+              "pulse_sec": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 10,
+                "description": "drone: one swell takes so many seconds"
+              },
+              "spark": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "drone: bright crackles a second"
+              },
+              "swell": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "rumble: how deep it rises and falls"
+              },
+              "swell_sec": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 8,
+                "description": "rumble: a swell about every so many seconds"
+              },
+              "sub": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "rumble: the weight under it"
+              },
+              "rocks": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "rumble: falling stones a second"
+              },
+              "rocks_tone": {
+                "type": "number",
+                "minimum": 150,
+                "maximum": 1500,
+                "description": "rumble: how dull a stone is, Hz"
+              },
+              "roar": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fire: how loud the body of the flame is"
+              },
+              "roar_tone": {
+                "type": "number",
+                "minimum": 150,
+                "maximum": 1200,
+                "description": "fire: the cutoff of the body of the flame, Hz"
+              },
+              "flutter": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fire: how much it trembles"
+              },
+              "crackle": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 40,
+                "description": "fire: crackles a second"
+              },
+              "crackle_level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fire: how loud the crackles are"
+              },
+              "flow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "water: how loud the running water is"
+              },
+              "flow_tone": {
+                "type": "number",
+                "minimum": 100,
+                "maximum": 3000,
+                "description": "water: the pitch of the running water, Hz"
+              },
+              "babble": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "water: how much it gurgles"
+              },
+              "wave": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "water: how deep the waves are (0: none)"
+              },
+              "wave_sec": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 15,
+                "description": "water: a wave about every so many seconds"
+              },
+              "drops": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "water: drops or bubbles a second"
+              },
+              "drop_pitch": {
+                "type": "number",
+                "minimum": 60,
+                "maximum": 3000,
+                "description": "water: the pitch of the drops, Hz (high: a drop, low: a bubble of mud)"
+              },
+              "drop_range": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "water: how far that pitch varies"
+              },
+              "drop_len": {
+                "type": "number",
+                "minimum": 0.02,
+                "maximum": 0.5,
+                "description": "water: how long one drop lasts, seconds"
+              },
+              "draft": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "room: how much it breathes"
+              },
+              "draft_sec": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "room: a breath about every so many seconds"
+              },
+              "creaks": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 40,
+                "description": "room: creaks of wood a minute"
+              },
+              "creak_pitch": {
+                "type": "number",
+                "minimum": 200,
+                "maximum": 1500,
+                "description": "room: the pitch of the creaks, Hz"
+              },
+              "creak_level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "room: how loud the creaks are"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "ui": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dir": {
+                "type": "string",
+                "description": "the sound folder, from the module name: <core module>/sfx/…"
+              },
+              "synth": {
+                "enum": [
+                  "hit",
+                  "quake",
+                  "steps"
+                ],
+                "description": "the player makes this sound itself instead of playing files; hit: one blow of a big drum; quake: the ground shakes for a moment; steps: slow footsteps in a hall"
+              },
+              "level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how loud it is; quake: how loud it is; steps: how loud it is"
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 200,
+                "description": "hit: where its tone starts, Hz"
+              },
+              "drop": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how far the tone falls"
+              },
+              "ring": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 6,
+                "description": "hit: how long it rings, seconds"
+              },
+              "thump": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how hard the skin is struck"
+              },
+              "len": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10,
+                "description": "quake: how long, seconds"
+              },
+              "tone": {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 1200,
+                "description": "quake: the cutoff of the roll, Hz; steps: how dull a step is, Hz"
+              },
+              "rocks": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "quake: knocks of falling stone a second"
+              },
+              "count": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "steps: how many"
+              },
+              "gap": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 2,
+                "description": "steps: seconds between two"
+              },
+              "echo": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "steps: the echo of the hall"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "story": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dir": {
+                "type": "string",
+                "description": "the sound folder, from the module name: <core module>/sfx/…"
+              },
+              "synth": {
+                "enum": [
+                  "hit",
+                  "quake",
+                  "steps"
+                ],
+                "description": "the player makes this sound itself instead of playing files; hit: one blow of a big drum; quake: the ground shakes for a moment; steps: slow footsteps in a hall"
+              },
+              "level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how loud it is; quake: how loud it is; steps: how loud it is"
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 200,
+                "description": "hit: where its tone starts, Hz"
+              },
+              "drop": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how far the tone falls"
+              },
+              "ring": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 6,
+                "description": "hit: how long it rings, seconds"
+              },
+              "thump": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "hit: how hard the skin is struck"
+              },
+              "len": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10,
+                "description": "quake: how long, seconds"
+              },
+              "tone": {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 1200,
+                "description": "quake: the cutoff of the roll, Hz; steps: how dull a step is, Hz"
+              },
+              "rocks": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "quake: knocks of falling stone a second"
+              },
+              "count": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "steps: how many"
+              },
+              "gap": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 2,
+                "description": "steps: seconds between two"
+              },
+              "echo": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "steps: the echo of the hall"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "moment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "the color of the flash, #rrggbb"
+              },
+              "sec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "sound": {
+                "type": "string",
+                "enum": [
+                  "battle-cries",
+                  "bell-toll",
+                  "bg-change",
+                  "body-fall",
+                  "chains",
+                  "chant",
+                  "chimes",
+                  "collapse",
+                  "crowd-laugh",
+                  "crunch",
+                  "door",
+                  "door-slam",
+                  "evil-laugh",
+                  "explosion",
+                  "fire-ignite",
+                  "footsteps",
+                  "gate",
+                  "ghost-wail",
+                  "goblin-giggle",
+                  "ground-shake",
+                  "gust",
+                  "hawk-cry",
+                  "heavy-steps",
+                  "horn",
+                  "impact",
+                  "insert",
+                  "location-change",
+                  "magic-flare",
+                  "monster-roar",
+                  "note-open",
+                  "page-turn",
+                  "scene-start",
+                  "shout",
+                  "shriek",
+                  "sprite-enter",
+                  "steel",
+                  "whisper",
+                  "wood-crack",
+                  "wood-creak"
+                ],
+                "description": "a one-shot sound (effects.ui or effects.story)"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "spaces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reverb": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.3,
+                "description": "how much of the sound comes back from the walls"
+              },
+              "reverb_sec": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8,
+                "default": 1.2,
+                "description": "how long the echo takes to die away"
+              },
+              "damp": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.5,
+                "description": "how much sooner the high tones of the echo die (0: a ringing stone shaft, 1: a room of cloth and wood)"
+              },
+              "walls": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.3,
+                "description": "how loud the weather outside comes through (1: a tent, almost all of it; 0: deep rock, nothing)"
+              },
+              "walls_tone": {
+                "type": "number",
+                "minimum": 80,
+                "maximum": 8000,
+                "default": 600,
+                "description": "the highest tone that comes through, Hz"
+              },
+              "hum": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0,
+                "description": "how loud the place's own quiet sound is (the hush of a room, the low hum of a cave)"
+              },
+              "hum_tone": {
+                "type": "number",
+                "minimum": 40,
+                "maximum": 1000,
+                "default": 150,
+                "description": "the cutoff of that quiet sound, Hz"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "weather": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sfx": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "blaze",
+                      "blizzard",
+                      "bog",
+                      "breeze",
+                      "creaks",
+                      "drips",
+                      "fire",
+                      "flaps",
+                      "flurry",
+                      "gale",
+                      "groans",
+                      "haunt",
+                      "howl",
+                      "hum",
+                      "magic",
+                      "mire",
+                      "rift",
+                      "rumble",
+                      "rupture",
+                      "stream",
+                      "surf",
+                      "surge"
+                    ],
+                    "description": "the sounds of the weather (effects.ambient)"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "blaze",
+                        "blizzard",
+                        "bog",
+                        "breeze",
+                        "creaks",
+                        "drips",
+                        "fire",
+                        "flaps",
+                        "flurry",
+                        "gale",
+                        "groans",
+                        "haunt",
+                        "howl",
+                        "hum",
+                        "magic",
+                        "mire",
+                        "rift",
+                        "rumble",
+                        "rupture",
+                        "stream",
+                        "surf",
+                        "surge"
+                      ],
+                      "description": "the sounds of the weather (effects.ambient)"
+                    }
+                  }
+                ],
+                "description": "the sounds of the weather (effects.ambient)"
+              },
+              "vfx": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "ash-fall",
+                      "blizzard",
+                      "drifting-fog",
+                      "dust-fall",
+                      "dust-motes",
+                      "embers",
+                      "embers-heavy",
+                      "glow-pulse",
+                      "light-motes",
+                      "purple-haze",
+                      "rift-pulse",
+                      "smoke",
+                      "snow-dust",
+                      "snowfall",
+                      "toxic-haze",
+                      "water-shimmer",
+                      "wind-snow"
+                    ],
+                    "description": "the effects in the air of the weather (effects.visual)"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "ash-fall",
+                        "blizzard",
+                        "drifting-fog",
+                        "dust-fall",
+                        "dust-motes",
+                        "embers",
+                        "embers-heavy",
+                        "glow-pulse",
+                        "light-motes",
+                        "purple-haze",
+                        "rift-pulse",
+                        "smoke",
+                        "snow-dust",
+                        "snowfall",
+                        "toxic-haze",
+                        "water-shimmer",
+                        "wind-snow"
+                      ],
+                      "description": "the effects in the air of the weather (effects.visual)"
+                    }
+                  }
+                ],
+                "description": "the effects in the air of the weather (effects.visual)"
+              }
+            }
+          },
+          "properties": {},
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "default_weather": {
+          "type": "string",
+          "enum": [
+            "blizzard",
+            "breezy",
+            "haunted",
+            "haunted-snow",
+            "snowing",
+            "snowstorm",
+            "squall",
+            "still",
+            "windy"
+          ],
+          "description": "the weather a scene starts in when its first line has no weather mark (effects.weather)"
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: rules"
+}

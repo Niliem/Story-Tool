@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "color": {
+        "type": "string",
+        "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+        "description": "the stripe, diamonds and text of the character (#rrggbb or rgb(…))"
+      },
+      "sprite": {
+        "type": "string",
+        "description": "full-length art without background (images/characters)"
+      },
+      "icon": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "size"
+        ],
+        "properties": {
+          "x": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "size": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "description": "the head for party buttons: center x, center y, size of the square — fractions of the art"
+      },
+      "side": {
+        "enum": [
+          "left",
+          "right"
+        ],
+        "description": "the hero's side when the party talks among themselves"
+      },
+      "note": {
+        "type": "boolean",
+        "description": "everything the character says is a note"
+      }
+    },
+    "description": "a character"
+  },
+  "description": "character → how it looks",
+  "propertyNames": {
+    "pattern": "^[a-z]+(?:-[a-z]+)*$"
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: cast"
+}

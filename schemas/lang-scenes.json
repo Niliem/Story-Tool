@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "the whole title, chapter › scene: for a scene whose title is not made of its quest and kind"
+      },
+      "name": {
+        "type": "string",
+        "description": "the scene's own name after the title of its quest, instead of the title of its kind"
+      },
+      "when": {
+        "type": "string",
+        "description": "when to play"
+      },
+      "offscreen": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "line ID → the caption of an off-screen voice"
+      }
+    },
+    "description": "a scene in the language"
+  },
+  "description": "scene code → its title and when to play",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: lang-scenes"
+}

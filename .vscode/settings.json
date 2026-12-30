@@ -1,0 +1,70 @@
+{
+  "yaml.schemas": {
+    "schemas/module.json": [
+      "data/*/module.yaml"
+    ],
+    "schemas/rules.json": [
+      "data/*/scene.yaml",
+      "data/*/effects/*.yaml",
+      "data/*/effects/*.yml"
+    ],
+    "schemas/style.json": [
+      "data/*/style.yaml"
+    ],
+    "schemas/campaign.json": [
+      "data/*_core/campaign.yaml"
+    ],
+    "schemas/settings.json": [
+      "data/*_core/settings.yaml"
+    ],
+    "schemas/cast.json": [
+      "data/*_core/cast.yaml"
+    ],
+    "schemas/backgrounds.json": [
+      "data/*_core/backgrounds.yaml"
+    ],
+    "schemas/conditions.json": [
+      "data/*_core/conditions.yaml"
+    ],
+    "schemas/scenes.json": [
+      "data/*_core/scenes/*.yaml",
+      "data/*_core/scenes/*.yml"
+    ],
+    "schemas/lang-campaign.json": [
+      "data/*_??/campaign.yaml",
+      "data/*_???/campaign.yaml",
+      "data/*_??_??/campaign.yaml",
+      "data/*_??_???/campaign.yaml",
+      "data/*_???_??/campaign.yaml",
+      "data/*_???_???/campaign.yaml"
+    ],
+    "schemas/lang-settings.json": [
+      "data/*_??/settings.yaml",
+      "data/*_???/settings.yaml",
+      "data/*_??_??/settings.yaml",
+      "data/*_??_???/settings.yaml",
+      "data/*_???_??/settings.yaml",
+      "data/*_???_???/settings.yaml"
+    ],
+    "schemas/lang-scenes.json": [
+      "data/*_??/scenes.yaml",
+      "data/*_???/scenes.yaml",
+      "data/*_??_??/scenes.yaml",
+      "data/*_??_???/scenes.yaml",
+      "data/*_???_??/scenes.yaml",
+      "data/*_???_???/scenes.yaml"
+    ],
+    "schemas/lang-cast.json": [
+      "data/*_??/cast.yaml",
+      "data/*_???/cast.yaml",
+      "data/*_??_??/cast.yaml",
+      "data/*_??_???/cast.yaml",
+      "data/*_???_??/cast.yaml",
+      "data/*_???_???/cast.yaml"
+    ],
+    "schemas/phrases.json": [
+      "data/*/phrases/*.yaml",
+      "data/*/phrases/*.yml"
+    ]
+  }
+}

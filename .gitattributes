@@ -1,0 +1,4 @@
+# text files with LF in the repository and on checkout; batch files with CRLF, which cmd.exe expects
+* text=auto eol=lf
+*.bat text eol=crlf
+*.woff2 binary

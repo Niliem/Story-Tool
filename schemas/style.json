@@ -1,0 +1,181 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+        "description": "an interface color (#rrggbb or rgb(…))"
+      },
+      "description": "interface colors, CSS variables --<name>",
+      "properties": {
+        "ink": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "background of the page (#rrggbb or rgb(…))"
+        },
+        "ink-2": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "background of panels (#rrggbb or rgb(…))"
+        },
+        "ink-3": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "background of cards and the selection (#rrggbb or rgb(…))"
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "borders (#rrggbb or rgb(…))"
+        },
+        "line-2": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "stronger borders (#rrggbb or rgb(…))"
+        },
+        "paper": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "main text (#rrggbb or rgb(…))"
+        },
+        "paper-dim": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "secondary text (#rrggbb or rgb(…))"
+        },
+        "paper-mute": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "muted text (#rrggbb or rgb(…))"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "buttons, the \"now\" marker, the selected item (#rrggbb or rgb(…))"
+        },
+        "accent-2": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "the second accent (#rrggbb or rgb(…))"
+        },
+        "highlight": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "thin lines, focus, hover (#rrggbb or rgb(…))"
+        },
+        "ok": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "done: voiced (#rrggbb or rgb(…))"
+        },
+        "select": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "the selected item marker (default: accent) (#rrggbb or rgb(…))"
+        },
+        "on-accent": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "text on accent (default: white or ink, whichever reads better) (#rrggbb or rgb(…))"
+        },
+        "on-ok": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "the mark on ok (#rrggbb or rgb(…))"
+        },
+        "dialog-border": {
+          "type": "string",
+          "pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*(?:,\\s*(?:\\d+(?:\\.\\d+)?|\\.\\d+)\\s*)?\\))$",
+          "description": "the dialog box border (default: from scene.yaml) (#rrggbb or rgb(…))"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^(?!(?:serif|sans|mono|rail|u|r|r-[a-z]+|head-ls)$)[a-z0-9-]+$"
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "small": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "buttons, fields, menu items, the scene frame"
+        },
+        "medium": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "panels, hero cards"
+        },
+        "card": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "scene cards"
+        },
+        "pill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "search, the game button"
+        }
+      },
+      "description": "corner radii, px"
+    },
+    "headings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "letter_spacing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3,
+          "description": "em"
+        },
+        "rule": {
+          "enum": [
+            "line",
+            "fade"
+          ],
+          "description": "under a heading: a line or a fade"
+        }
+      },
+      "description": "headings"
+    },
+    "logo": {
+      "type": "string",
+      "description": "the game logo on the game list, from data/"
+    },
+    "title_logo": {
+      "type": "string",
+      "description": "the game's title image at the top of the left column, from data/"
+    },
+    "app_logo": {
+      "type": "string",
+      "description": "the logo of the universe, above the title of its games, from data/ (a core module only): a one-color transparent picture (WebP without loss), drawn in the text color"
+    },
+    "app_icon": {
+      "type": "string",
+      "description": "the page icon in the browser tab while a game of the universe is open, from data/ (a core module only): a square PNG, 512×512 is enough"
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sample": {
+          "type": "string",
+          "description": "letters of the language's script, loaded before lines are wrapped"
+        }
+      },
+      "description": "fonts of a language"
+    }
+  },
+  "description": "the theme (style.yaml); in a language interface module, fonts.sample",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: style"
+}

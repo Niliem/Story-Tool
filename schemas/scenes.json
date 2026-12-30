@@ -1,0 +1,414 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "lore"
+        ],
+        "description": "lore: pictures with voice-over and subtitles"
+      },
+      "outcome": {
+        "type": "string",
+        "description": "the outcome frame after the last line (a background)"
+      },
+      "bgs": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "the order of the images, if it differs from the lines"
+      },
+      "vfx": {
+        "type": "object",
+        "additionalProperties": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ash-fall",
+                "blizzard",
+                "drifting-fog",
+                "dust-fall",
+                "dust-motes",
+                "embers",
+                "embers-heavy",
+                "glow-pulse",
+                "light-motes",
+                "purple-haze",
+                "rift-pulse",
+                "smoke",
+                "snow-dust",
+                "snowfall",
+                "toxic-haze",
+                "water-shimmer",
+                "wind-snow"
+              ],
+              "description": "effects of the scene on this background"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ash-fall",
+                  "blizzard",
+                  "drifting-fog",
+                  "dust-fall",
+                  "dust-motes",
+                  "embers",
+                  "embers-heavy",
+                  "glow-pulse",
+                  "light-motes",
+                  "purple-haze",
+                  "rift-pulse",
+                  "smoke",
+                  "snow-dust",
+                  "snowfall",
+                  "toxic-haze",
+                  "water-shimmer",
+                  "wind-snow"
+                ],
+                "description": "effects of the scene on this background"
+              }
+            }
+          ],
+          "description": "effects of the scene on this background"
+        },
+        "description": "background → effects instead of the usual ones"
+      },
+      "sfx": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "blaze",
+              "blizzard",
+              "bog",
+              "breeze",
+              "creaks",
+              "drips",
+              "fire",
+              "flaps",
+              "flurry",
+              "gale",
+              "groans",
+              "haunt",
+              "howl",
+              "hum",
+              "magic",
+              "mire",
+              "rift",
+              "rumble",
+              "rupture",
+              "stream",
+              "surf",
+              "surge",
+              "-blaze",
+              "-blizzard",
+              "-bog",
+              "-breeze",
+              "-creaks",
+              "-drips",
+              "-fire",
+              "-flaps",
+              "-flurry",
+              "-gale",
+              "-groans",
+              "-haunt",
+              "-howl",
+              "-hum",
+              "-magic",
+              "-mire",
+              "-rift",
+              "-rumble",
+              "-rupture",
+              "-stream",
+              "-surf",
+              "-surge"
+            ],
+            "description": "sounds of the situation for the whole scene (effects.ambient); -name takes a sound of the place (backgrounds.yaml) away, not one of the weather"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "blaze",
+                "blizzard",
+                "bog",
+                "breeze",
+                "creaks",
+                "drips",
+                "fire",
+                "flaps",
+                "flurry",
+                "gale",
+                "groans",
+                "haunt",
+                "howl",
+                "hum",
+                "magic",
+                "mire",
+                "rift",
+                "rumble",
+                "rupture",
+                "stream",
+                "surf",
+                "surge",
+                "-blaze",
+                "-blizzard",
+                "-bog",
+                "-breeze",
+                "-creaks",
+                "-drips",
+                "-fire",
+                "-flaps",
+                "-flurry",
+                "-gale",
+                "-groans",
+                "-haunt",
+                "-howl",
+                "-hum",
+                "-magic",
+                "-mire",
+                "-rift",
+                "-rumble",
+                "-rupture",
+                "-stream",
+                "-surf",
+                "-surge"
+              ],
+              "description": "sounds of the situation for the whole scene (effects.ambient); -name takes a sound of the place (backgrounds.yaml) away, not one of the weather"
+            }
+          }
+        ],
+        "description": "sounds of the situation for the whole scene (effects.ambient); -name takes a sound of the place (backgrounds.yaml) away, not one of the weather"
+      },
+      "opening": {
+        "type": "string",
+        "description": "the opening image before the first line"
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "the line ID"
+                },
+                "bg": {
+                  "type": "string",
+                  "description": "the background from this line on (images/bg)"
+                },
+                "figure": {
+                  "type": "string",
+                  "description": "character art at the side from this line on (images/characters); none removes it"
+                },
+                "cues": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "one-off sounds and flashes: name@fraction of the line; names: battle-cries, bell-toll, bg-change, body-fall, chains, chant, chimes, collapse, crowd-laugh, crunch, door, door-slam, evil-laugh, explosion, fire-ignite, flash, footsteps, gate, ghost-wail, goblin-giggle, ground-shake, gust, hawk-cry, heavy-steps, horn, impact, insert, location-change, magic-flare, monster-roar, note-open, page-turn, scene-start, shout, shriek, sprite-enter, steel, whisper, wood-crack, wood-creak"
+                },
+                "reveals": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "the name of this character is spoken here"
+                },
+                "offscreen": {
+                  "enum": [
+                    "caption",
+                    "name"
+                  ],
+                  "description": "an off-screen voice: caption — its caption from scenes.yaml, name — the speaker's name"
+                },
+                "note": {
+                  "type": "boolean",
+                  "description": "the line is a note"
+                },
+                "alias": {
+                  "type": "string",
+                  "description": "the hidden name of this character on the nameplate"
+                },
+                "known_on_route": {
+                  "type": "string",
+                  "description": "on this branch the name is already known"
+                },
+                "transition": {
+                  "type": "string",
+                  "enum": [
+                    "insert"
+                  ],
+                  "description": "the transition to the background of this line and back (transitions.own): insert — a close-up, a map, a note; it shows no place"
+                },
+                "weather": {
+                  "type": "string",
+                  "enum": [
+                    "blizzard",
+                    "breezy",
+                    "haunted",
+                    "haunted-snow",
+                    "snowing",
+                    "snowstorm",
+                    "squall",
+                    "still",
+                    "windy"
+                  ],
+                  "description": "the weather from this line on, until a line sets another, as bg (effects.weather); the first line of a scene sets it, else the scene starts in effects.default_weather"
+                }
+              },
+              "description": "a line: {id: <line ID>, <marks>}",
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "the line ID"
+                        },
+                        "bg": {
+                          "type": "string",
+                          "description": "the background from this line on (images/bg)"
+                        },
+                        "figure": {
+                          "type": "string",
+                          "description": "character art at the side from this line on (images/characters); none removes it"
+                        },
+                        "cues": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
+                          "description": "one-off sounds and flashes: name@fraction of the line; names: battle-cries, bell-toll, bg-change, body-fall, chains, chant, chimes, collapse, crowd-laugh, crunch, door, door-slam, evil-laugh, explosion, fire-ignite, flash, footsteps, gate, ghost-wail, goblin-giggle, ground-shake, gust, hawk-cry, heavy-steps, horn, impact, insert, location-change, magic-flare, monster-roar, note-open, page-turn, scene-start, shout, shriek, sprite-enter, steel, whisper, wood-crack, wood-creak"
+                        },
+                        "reveals": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
+                          "description": "the name of this character is spoken here"
+                        },
+                        "offscreen": {
+                          "enum": [
+                            "caption",
+                            "name"
+                          ],
+                          "description": "an off-screen voice: caption — its caption from scenes.yaml, name — the speaker's name"
+                        },
+                        "note": {
+                          "type": "boolean",
+                          "description": "the line is a note"
+                        },
+                        "alias": {
+                          "type": "string",
+                          "description": "the hidden name of this character on the nameplate"
+                        },
+                        "known_on_route": {
+                          "type": "string",
+                          "description": "on this branch the name is already known"
+                        },
+                        "transition": {
+                          "type": "string",
+                          "enum": [
+                            "insert"
+                          ],
+                          "description": "the transition to the background of this line and back (transitions.own): insert — a close-up, a map, a note; it shows no place"
+                        },
+                        "weather": {
+                          "type": "string",
+                          "enum": [
+                            "blizzard",
+                            "breezy",
+                            "haunted",
+                            "haunted-snow",
+                            "snowing",
+                            "snowstorm",
+                            "squall",
+                            "still",
+                            "windy"
+                          ],
+                          "description": "the weather from this line on, until a line sets another, as bg (effects.weather); the first line of a scene sets it, else the scene starts in effects.default_weather"
+                        }
+                      },
+                      "description": "a line: {id: <line ID>, <marks>}",
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "description": "branch (campaign.yaml routes) → its lines here; other: the lines of the branches it does not name; a branch it does not name, with no other: nothing here"
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false,
+              "description": "lines by branch: {route: {<branch>: [lines], other: [lines]}}"
+            }
+          ]
+        },
+        "description": "the lines in order, each {id: …}, or lines by branch {route: …}"
+      }
+    },
+    "description": "a scene"
+  },
+  "description": "scene code → the scene",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: scenes"
+}

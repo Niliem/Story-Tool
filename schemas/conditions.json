@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "at": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "the mission the scene is played in, for a scene of no mission (a log, an event): it is shown with that mission"
+      },
+      "needs": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^.+-[^-]+$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+-[^-]+$"
+            }
+          }
+        ],
+        "description": "the fate tokens the party must have, all of them: purple-A"
+      },
+      "any": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^.+-[^-]+$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+-[^-]+$"
+            }
+          }
+        ],
+        "description": "the fate tokens of which the party must have at least one: purple-A"
+      },
+      "none": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^.+-[^-]+$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+-[^-]+$"
+            }
+          }
+        ],
+        "description": "the fate tokens the party must not have: purple-A"
+      },
+      "gives": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^.+-[^-]+$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+-[^-]+$"
+            }
+          }
+        ],
+        "description": "the fate tokens the party gets in this scene: purple-A"
+      }
+    },
+    "description": "what a scene needs and gives"
+  },
+  "description": "scene code → what it needs to be played and what it gives",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: conditions"
+}

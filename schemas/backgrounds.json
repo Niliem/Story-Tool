@@ -1,0 +1,142 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "space": {
+        "type": "string",
+        "enum": [
+          "cave",
+          "hall",
+          "room",
+          "shaft",
+          "tent"
+        ],
+        "description": "the place it is (effects.spaces); without it, the open air"
+      },
+      "vfx": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ash-fall",
+              "blizzard",
+              "drifting-fog",
+              "dust-fall",
+              "dust-motes",
+              "embers",
+              "embers-heavy",
+              "glow-pulse",
+              "light-motes",
+              "purple-haze",
+              "rift-pulse",
+              "smoke",
+              "snow-dust",
+              "snowfall",
+              "toxic-haze",
+              "water-shimmer",
+              "wind-snow"
+            ],
+            "description": "effects in the air of the place itself (the weather adds its own in the open air)"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ash-fall",
+                "blizzard",
+                "drifting-fog",
+                "dust-fall",
+                "dust-motes",
+                "embers",
+                "embers-heavy",
+                "glow-pulse",
+                "light-motes",
+                "purple-haze",
+                "rift-pulse",
+                "smoke",
+                "snow-dust",
+                "snowfall",
+                "toxic-haze",
+                "water-shimmer",
+                "wind-snow"
+              ],
+              "description": "effects in the air of the place itself (the weather adds its own in the open air)"
+            }
+          }
+        ],
+        "description": "effects in the air of the place itself (the weather adds its own in the open air)"
+      },
+      "sfx": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "blaze",
+              "blizzard",
+              "bog",
+              "breeze",
+              "creaks",
+              "drips",
+              "fire",
+              "flaps",
+              "flurry",
+              "gale",
+              "groans",
+              "haunt",
+              "howl",
+              "hum",
+              "magic",
+              "mire",
+              "rift",
+              "rumble",
+              "rupture",
+              "stream",
+              "surf",
+              "surge"
+            ],
+            "description": "the sounds that are in the place itself: fire, water, the Rift"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "blaze",
+                "blizzard",
+                "bog",
+                "breeze",
+                "creaks",
+                "drips",
+                "fire",
+                "flaps",
+                "flurry",
+                "gale",
+                "groans",
+                "haunt",
+                "howl",
+                "hum",
+                "magic",
+                "mire",
+                "rift",
+                "rumble",
+                "rupture",
+                "stream",
+                "surf",
+                "surge"
+              ],
+              "description": "the sounds that are in the place itself: fire, water, the Rift"
+            }
+          }
+        ],
+        "description": "the sounds that are in the place itself: fire, water, the Rift"
+      }
+    },
+    "description": "a background"
+  },
+  "description": "background → its space, effects and sounds",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: backgrounds"
+}

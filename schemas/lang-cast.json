@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "the name"
+      },
+      "plate": {
+        "type": "string",
+        "description": "on the nameplate, if different"
+      },
+      "alias": {
+        "type": "string",
+        "description": "the hidden name until the name is spoken"
+      }
+    },
+    "description": "a character in the language"
+  },
+  "description": "character → its names",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Story Tool module file: lang-cast"
+}
