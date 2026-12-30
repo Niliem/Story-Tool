@@ -97,7 +97,9 @@ export async function launch(program) {
   const ci = process.env.CI ? ['--no-sandbox'] : [];
   const proc = spawn(program, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
-    '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--mute-audio', ...ci, 'about:blank',
+    '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--mute-audio',
+    // a CI machine has no sound card: without this the audio stream of the first sound can wait for one and stall
+    '--disable-audio-output', ...ci, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   const url = await new Promise((resolve, reject) => {
     let said = '';
