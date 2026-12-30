@@ -3,6 +3,7 @@
 A player for story scenes in the browser: pictures, text, voices and sound, in the order of your campaign. The app
 comes empty: every story, its art, sounds and texts, and even the interface come in modules.
 
+https://niliem.github.io/Story-Tool/
 
 ## Features
 
